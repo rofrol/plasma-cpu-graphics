@@ -61,7 +61,9 @@ int main()
         for (int y = 0; y < h; ++y){
             for (int x = 0; x < w; ++x) {
                 vec4 o;
-                vec2 FC = {(float)x, (float)y};
+                // In the plasma version it has blue towards the top of the image, but the original has blue on the bottom. So it might be flipped vertically. But can be fixed by changing the fragment coordinate.
+                // https://gist.github.com/rexim/ef86bf70918034a5a57881456c0a0ccf?permalink_comment_id=5874955#gistcomment-5874955
+                vec2 FC = {(float)x, (float)(h - 1 - y)};
                 //////////////////////////////
                 // https://x.com/XorDev/status/1894123951401378051
                 vec2 p=(FC*2.-r)/r.y,l,i,v=p*(l+=4.-4.*abs(.7-dot(p,p)));
